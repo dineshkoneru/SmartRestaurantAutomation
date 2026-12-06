@@ -1,4 +1,3 @@
-
 """Kitchen dashboard. Streamlit shows this as a second page in the sidebar."""
 import sys
 from datetime import datetime, timezone
