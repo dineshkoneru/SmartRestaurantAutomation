@@ -1,3 +1,4 @@
+
 """Customer ordering page. Run: python -m streamlit run app.py"""
 import os
 
@@ -13,6 +14,21 @@ menu = db.get_menu()
 st.set_page_config(page_title=ui.NAME, page_icon="🍛", layout="centered")
 ui.inject_css()
 ui.hero()
+
+# Links to the other pages (the sidebar can be hidden, especially on phones)
+nav1, nav2 = st.columns(2)
+try:
+    nav1.page_link("pages/1_Kitchen.py", label="Kitchen dashboard", icon="👨‍🍳")
+    nav2.page_link("pages/2_Forecast.py", label="Sales forecast", icon="📈")
+except Exception:
+    pass  # pages folder missing: the app still works without the links
+
+# Locally the key comes from the terminal; when deployed it comes from Streamlit "Secrets".
+if not os.environ.get("GEMINI_API_KEY"):
+    try:
+        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
 
 if not os.environ.get("GEMINI_API_KEY"):
     st.error("GEMINI_API_KEY is not set. See README.md, Step 2.")
